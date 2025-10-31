@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Naija Hustle OS</title>
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* === YOUR STICKY NAV CSS (CLEANED & OPTIMIZED) === */
+    :root {
+      --nav-height: 70px;
+      --nav-bg: #ffffff;
+      --nav-bg-scrolled: #0f0f0f;
+      --nav-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      --nav-text: #e1e1e1;
+      --nav-text-hover: #22c55e;
+      --nav-transition: all 0.3s ease;
+      --nav-active-indicator: 2px solid #22c55e;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --nav-bg: #0a0a0a;
+        --nav-bg-scrolled: #111;
+        --nav-text: #e1e1e1;
+        --nav-text-hover: #22c55e;
+      }
+    }
+
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: var(--nav-height);
+      background-color: var(--nav-bg);
+      transition: var(--nav-transition);
+      z-index: 1000;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .sticky-nav.scrolled {
+      background-color: var(--nav-bg-scrolled);
+      box-shadow: var(--nav-shadow);
+    }
+
+    .sticky-nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sticky-nav-logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--nav-text);
+    }
+
+    .sticky-nav-logo i {
+      margin-right: 0.5rem;
+      color: var(--nav-text-hover);
+    }
+
+    .sticky-nav-menu ul {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 2rem;
+    }
+
+    .sticky-nav-menu li {
+      margin: 0;
+    }
+
+    .sticky-nav-menu a {
+      display: block;
+      padding: 0.5rem 0;
+      color: var(--nav-text);
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: var(--nav-transition);
+    }
+
+    .sticky-nav-menu a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--nav-text-hover);
+      transition: var(--nav-transition);
+    }
+
+    .sticky-nav-menu a:hover,
+    .sticky-nav-menu a.active {
+      color: var(--nav-text-hover);
+    }
+
+    .sticky-nav-menu a:hover::after,
+    .sticky-nav-menu a.active::after {
+      width: 100%;
+    }
+
+    .sticky-nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--nav-text);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .sticky-nav-menu {
+        position: fixed;
+        top: var(--nav-height);
+        left: 0;
+        width: 100%;
+        background-color: var(--nav-bg-scrolled);
+        box-shadow: var(--nav-shadow);
+        padding: 1rem 0;
+        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+        transition: var(--nav-transition);
+      }
+      
+      .sticky-nav-menu.mobile-active {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+      }
+      
+      .sticky-nav-menu ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+      
+      .sticky-nav-menu a {
+        padding: 1rem 0;
+        width: 100%;
+        text-align: center;
+      }
+      
+      .sticky-nav-toggle {
+        display: block;
+      }
+    }
+
+    /* Smooth scroll & hide scrollbar */
+    html { scroll-behavior: smooth; }
+    ::-webkit-scrollbar { display: none; }
+    body { -webkit-overflow-scrolling: touch; }
+  </style>
+</head>
+<body class="bg-black text-white font-sans">
+
+  <!-- === YOUR STICKY NAV === -->
+  <header class="sticky-nav">
+    <div class="sticky-nav-container">
+      <div class="sticky-nav-logo">
+        <i class="fas fa-bolt"></i>
+        <span>HustleOS</span>
+      </div>
+      <nav class="sticky-nav-menu">
+        <ul>
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#cta">Get Access</a></li>
+        </ul>
+      </nav>
+      <button class="sticky-nav-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="min-h-screen flex items-center justify-center px-4 pt-20 text-center">
+    <div class="max-w-3xl">
+      <h1 class="text-5xl md:text-7xl font-bold mb-6">The OS for <span class="text-green-500">Nigerian Hustlers</span></h1>
+      <p class="text-xl mb-8">Invoice. Track. Close. All in one app.</p>
+      <a href="#cta" class="inline-block bg-green-500 text-black px-8 py-4 rounded-full text-lg font-bold hover:scale-105 transition">Get Early Access →</a>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="py-20 px-4 bg-gray-900">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
+      <div class="bg-gray-800 p-8 rounded-2xl text-center">
+        <h3 class="text-2xl font-bold mb-3 text-green-500">Invoice in 30s</h3>
+        <p>PDF → WhatsApp → Paid.</p>
+      </div>
+      <div class="bg-gray-800 p-8 rounded-2xl text-center">
+        <h3 class="text-2xl font-bold mb-3 text-green-500">Auto Follow-Up</h3>
+        <p>Never lose a client again.</p>
+      </div>
+      <div class="bg-gray-800 p-8 rounded-2xl text-center">
+        <h3 class="text-2xl font-bold mb-3 text-green-500">Track Every Kobo</h3>
+        <p>See who owes you. Chase smart.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="py-20 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-4xl font-bold mb-12">Real Wins</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-gray-900 p-8 rounded-2xl">
+          <p class="italic mb-4">"Closed ₦2M in 3 weeks."</p>
+          <p class="font-bold">— Emeka, Tech Bro</p>
+        </div>
+        <div class="bg-gray-900 p-8 rounded-2xl">
+          <p class="italic mb-4">"My salon runs itself now."</p>
+          <p class="font-bold">— Fatima, CEO</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" class="py-20 px-4 bg-green-500 text-black text-center">
+    <h2 class="text-4xl font-bold mb-6">Ready to Level Up?</h2>
+    <button onclick="alert('You’re in! 🚀')" class="bg-black text-white px-8 py-4 rounded-full text-lg font-bold hover:scale-105 transition">Join 10,000+ Hustlers →</button>
+  </section>
+
+  <!-- === YOUR JS (CLEANED & WORKING) === -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const nav = document.querySelector('.sticky-nav');
+      const menuToggle = document.querySelector('.sticky-nav-toggle');
+      const menu = document.querySelector('.sticky-nav-menu');
+      const links = document.querySelectorAll('.sticky-nav-menu a');
+
+      // Scroll effect
+      window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 50);
+      });
+
+      // Mobile toggle
+      menuToggle.addEventListener('click', () => {
+        menu.classList.toggle('mobile-active');
+        const icon = menuToggle.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+      });
+
+      // Link clicks
+      links.forEach(link => {
+        link.addEventListener('click', function() {
+          links.forEach(l => l.classList.remove('active'));
+          this.classList.add('active');
+          
+          if (window.innerWidth <= 768) {
+            menu.classList.remove('mobile-active');
+            menuToggle.querySelector('i').classList.remove('fa-times');
+            menuToggle.querySelector('i').classList.add('fa-bars');
+          }
+        });
+      });
+
+      // Resize reset
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) {
+          menu.classList.remove('mobile-active');
+          const icon = menuToggle.querySelector('i');
+          if (icon.classList.contains('fa-times')) {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
